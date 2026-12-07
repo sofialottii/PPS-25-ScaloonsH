@@ -35,9 +35,9 @@ Il processo di sviluppo ha previsto i seguenti ruoli:
 e aiuta a tradurre processi complessi in requisiti comprensibili. Il ruolo è stato
 assunto da Federico De Leonardis
 * Scrum Master, agisce da esperto del processo Scrum e da mediatore tra gli altri
-due ruoli. Il ruolo è stato assunto da Irene Sofia Lotti
+due ruoli. Il ruolo è stato assunto da Margherita Zanchini
 * Product Owner, che si occupa di redarre il Product Backlog e di verificare
-l’adeguatezza del sistema realizzato. Il ruolo è stato assunto da Margherita Zanchini
+l’adeguatezza del sistema realizzato. Il ruolo è stato assunto da Irene Sofia Lotti
 
 ## Strumenti adottati
 
