@@ -99,13 +99,69 @@ A fine ondata si potrà quindi accedere ad uno shop, che permette di utilizzare 
 Si possono inoltre comprare UNA SOLA VOLTA la scimmia ghiaccio (300 banane) e la scimmia mago (500 banane)
 
 
-
 ## 3. Requisiti funzionali
 
 ### 3.1 Requisiti utente
 
+- L’utente deve visualizzare la schermata iniziale dalla quale è possibile iniziare una partita o chiudere il gioco;
+- L’utente deve visualizzare lo stato completo del campo:
+  - HP scimmie,
+  - HP Bloon attivi,
+  - Energia Bananica,
+  - Valuta di gioco Banane,
+  - Oggetti in inventario (se sta decidendo quale oggetto usare),
+  - Numero di Bloon in coda,
+  - Effetti attivi sui Bloon (congelamento),
+  - Effetti attivi sul party (tartaruga, cagnolino, ...),
+  - Feedback di quello che succede durante un turno: attacchi delle scimmie ed effetti, attacchi dei Bloon ed effetti sul party;
+- L’utente deve poter interagire con l’interfaccia di gioco usando una GUI;
+- Durante il proprio turno, l'utente deve poter visualizzare tutte le azioni disponibili per ciascuna scimmia viva (con relativi costi in Energia Bananica e parametri), selezionare eventuali bersagli ed eseguire la mossa;
+- L’utente deve poter visualizzare i parametri di ogni mossa in fase di potenziamento;
+- L’utente deve poter effettuare acquisti nello shop alla fine di ogni ondata, compatibilmente con le Banane disponibili;
+- L’utente deve poter potenziare le proprie scimmie alla fine di ogni ondata;
+- L'utente deve poter chiudere sia la schermata di potenziamento scimmie, sia quella dello shop, e decidere di procedere con la prossima ondata;
+- L’utente deve poter acquistare una scimmia di un tipo non ancora presente nel party;
+- L’utente deve visualizzare tutte le possibili mosse;
+- L’utente deve poter visualizzare l’ondata corrente e quante ne mancano alla fine della partita;
+- L’utente deve vincere quando sono finite tutte le ondate e tutti i Bloon sono stati sconfitti;
+- L’utente deve perdere quando ha finito tutti gli HP di tutte le scimmie;
+- A seguito del game over, l’utente visualizza una schermata di vittoria/sconfitta e viene riportato alla schermata iniziale.
+
+
 ### 3.2 Requisiti di sistema
+
+- All'avvio di una nuova partita, il sistema deve inizializzare uno stato pulito (solo Scimmia a Freccette a livello 0, 0 Banane, 0 Energia Bananica, inventario vuoto, Ondata 1), senza mantenere dati di partite precedenti; 
+- Il sistema deve creare la scena di gioco, provvista di personaggio principale iniziale e nemici
+- Il sistema deve aggiornare la scena di gioco in base all’input dell’utente:
+  - Il sistema applica l'azione scelta per ciascuna scimmia viva, aggiorna lo stato di gioco e passa automaticamente alla fase dei Bloon non appena tutte le scimmie attive hanno agito.
+- Il sistema deve gestire il comportamento dei nemici, tenendo conto di eventuali abilità o effetti negativi;
+- Il sistema calcola i danni applicando eventuali immunità, resistenze e bonus per ogni Bloon;
+- Alla fine di ogni turno il sistema resetta lo stato di difesa delle scimmie (se si sono difese non hanno più il 50% di difesa nel turno successivo a meno che non si difendano nuovamente), decrementa l’effetto di congelamento sui bloons;
+- Quando un Bloon scende a 0 o meno HP, il sistema deve assegnare le Banane corrispondenti, propagare ricorsivamente il danno residuo in caso di figlio singolo, oppure generare tutti i figli a pieni HP (mettendo in coda eventuali eccedenze oltre i 4 slot) in caso di boss;
+- Ogni volta che uno slot dei Bloon attivi si libera, il sistema deve spostare immediatamente il primo Bloon della coda in campo (se non è vuota);
+- Il sistema deve aggiornare l’Energia Bananica limitandola sempre nell’intervallo [0, 100];
+- Il sistema deve impedire di: 
+    - Effettuare mosse speciali se il livello di energia non rispetta i requisiti; 
+    - Effettuare acquisti o potenziamenti se non si possiedono abbastanza banane; 
+    - Comprare una scimmia nello shop che è già stata acquistata;
+    - Potenziare un parametro di una scimmia oltre il livello 5;
+    - Usare tartaruga o cagnolino se il rispettivo potenziamento è già attivo nell'ondata corrente.
+- Il sistema deve aggiornare la meccanica di fine gioco
+    - Fine ondata: quando campo e coda sono vuoti, il sistema assegna il bonus di fine ondata, cura al 100% tutte le scimmie e le rianima se morte, rimuove i buff di ondata (Tartaruga/Cagnolino), azzera l’Energia Bananica e apre lo shop, tranne nell’ultima ondata in cui si visualizza la schermata di **vittoria**;
+    - Fine partita: se viene completata l'ultima ondata attiva lo stato di vittoria; se tutte le scimmie scendono a 0 HP attiva il **game over**.
+
 
 ## 4. Requisiti non funzionali
 
+- Portabilità: l’applicazione deve essere distribuita come singolo JAR eseguibile senza dipendenze esterne su Linux, Windows e macOS mediante JVM 17 o superiore;
+- Usabilità: durante il combattimento, la schermata principale deve fornire elementi grafici che permettano all’utente di comprendere facilmente lo stato del gioco (es. azioni non eseguibili devono essere disabilitate, ogni azione deve produrre un riscontro visivo, mostrare lo stato completo di gioco);
+- Estendibilità dei contenuti: l’aggiunta di nuove ondate, tipologie di Bloon o oggetti consumabili deve poter avvenire intervenendo esclusivamente sulle definizioni dichiarative di configurazione, senza alterare il motore generale di gioco;
+- Integrità e affidabilità: il modello di dominio deve impedire il raggiungimento di stati inconsistenti (es. Energia Bananica fuori dall’intervallo [0,100], più di 4 Bloon attivi contemporaneamente, saldo Banane negativo).
+
+
 ## 5. Requisiti di implementazione
+
+- Utilizzare Scala 3, con particolare attenzione ai costrutti avanzati e applicando un approccio quanto più funzionale possibile;
+- Utilizzare Prolog;
+- Effettuare testing mediante ScalaTest.
+
