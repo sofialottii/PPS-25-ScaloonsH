@@ -15,4 +15,4 @@ nav:
   - 5. Implementazione: 5-implementazione.md
   - 6. Testing: 6-testing.md
   - 7. Retrospettiva: 7-retrospettiva.md
-  - API Scaladoc: scaladoc/index.html
+  # - API Scaladoc: scaladoc/index.html
