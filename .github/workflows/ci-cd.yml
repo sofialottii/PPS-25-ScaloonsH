@@ -13,6 +13,7 @@ permissions:
   id-token: write
 
 jobs:
+  # compila e lancia i test Scala (attivo appena aggiungi build.sbt)
   test:
     runs-on: ubuntu-latest
     steps:
@@ -35,6 +36,7 @@ jobs:
         if: hashFiles('build.sbt') != ''
         run: sbt test
 
+  # aggiorna GitHub Pages ad ogni push/merge su main
   deploy-pages:
     needs: test
     if: github.ref == 'refs/heads/main'
@@ -86,3 +88,47 @@ jobs:
       - name: Pubblica su GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # genera fat JAR + PDF in Release quando crei un tag (es. v1.0.0)
+  release:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'sbt'
+
+      - name: Setup SBT
+        uses: sbt/setup-sbt@v1
+
+      - name: Genera Fat JAR
+        run: sbt assembly
+
+      - name: Installa Pandoc e LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-lang-italian texlive-latex-extra
+
+      - name: Compila PDF della Relazione
+        run: |
+          pandoc docs/index.md docs/01-*.md docs/02-*.md docs/03-*.md docs/04-*.md docs/05-*.md docs/06-*.md docs/07-*.md \
+            -o Relazione-Scaloons.pdf \
+            --pdf-engine=xelatex \
+            --toc \
+            --number-sections \
+            -V lang=it \
+            -V geometry:margin=2.5cm
+
+      - name: Crea GitHub Release con PDF e Fat JAR
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            Relazione-Scaloons.pdf
+            target/scala-*/*assembly*.jar

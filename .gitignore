@@ -6,47 +6,37 @@
 hs_err_pid*
 
 .project
+
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
-
-# Intellij
-.idea
-scalatro.iml
 
 build/
 !gradle/wrapper/gradle-wrapper.jar
 !**/src/main/**/build/
 !**/src/test/**/build/
 .kotlin
+target/
+project/target/
+project/project/
+.bsp/
+.bloop/
+.metals/
+out/
 
 ### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+.idea/*
 *.iws
 *.iml
 *.ipr
-out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
-### Eclipse ###
-.apt_generated
-.factorypath
-.settings
-.springBeans
-.sts4-cache
 bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# Doc
+
+site/
+docs/scaladoc/
 
 ### VS Code ###
 .vscode/
