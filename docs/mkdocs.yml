@@ -1,0 +1,18 @@
+site_name: "Scaloons: Heroes - Relazione PPS"
+theme:
+  name: material
+  language: it
+  palette:
+    primary: amber
+    accent: deep orange
+
+nav:
+  - Panoramica: 0-introduzione.md
+  - 1. Processo di sviluppo: 1-processoSviluppo.md
+  - 2. Requirement specification: 2-specificaRequisiti.md
+  - 3. Design architetturale: 3-designArchitetturale.md
+  - 4. Design di dettaglio: 4-designDettaglio.md
+  - 5. Implementazione: 5-implementazione.md
+  - 6. Testing: 6-testing.md
+  - 7. Retrospettiva: 7-retrospettiva.md
+  - API Scaladoc: scaladoc/index.html
