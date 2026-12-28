@@ -47,7 +47,7 @@ tra Bloon e scimmie.
 ![Activity Diagram del ciclo di partita](img/arch-activityDiagram.png)
 *Figura 3.2 – Flusso dinamico dei turni, della fase dei Bloon e della transizione allo Shop.*
 
-### Flusso di gestione di un evento
+## Flusso di gestione di un evento
 
 Il diagramma di sequenza seguente illustra ciò che accade quando, tramite l'uso di un'interfaccia GUI, il giocatore compie un'azione in combattimento.
 Il diagramma permette osservare il corretto meccanismo che lega Model, View e Controller.
@@ -61,6 +61,6 @@ Per favorire la separazione delle responsabilità e preparare il terreno al desi
 
 | Package | Contenuto principale |
 | :--- | :--- |
-| `model` | Entità immutabili, *spec*/template del DSL interno, stato di gioco (`GameState`), eventi e servizi funzionali puri (combattimento, progressione, shop). |
+| `model` | Entità immutabili, gestione del DSL interno, stato di gioco (`GameState`), eventi e servizi funzionali puri (combattimento, progressione, shop). |
 | `controller` | Interfaccia `Controller`, implementazione `GameController` e coordinamento del ciclo `onEvent -> update -> render`. |
-| `view` | Interfaccia `View` e implementazione concreta dell'interfaccia grafica. |
+| `view` | Interfaccia `View` e implementazione dell'interfaccia grafica. |
