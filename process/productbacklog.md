@@ -12,7 +12,7 @@
 | 3 | Configurazione progetto | Team | Configurazione progetto Scala | 1 | 0 |
 | | | Team | Creazione workflow | 1 | 0 |
 | | | Team | Package definition | 1 | 0 |
-| 4 | Creazione dell'ambiente di gioco | | | 3 | 2 |
+| 4 | Creazione dell'ambiente di gioco | Team | Definizione delle regole spaziali | 3 | 2 |
 | 5 | L'utente deve poter iniziare e giocare una partita correttamente | | Modellazione della logica di gioco dei palloncini | 13 | 13 |
 | | | | Parametri delle scimmie | 3 | 3 |
 | | | | Possibilità di fare lo start della partita e successivamente gli altri round | 5 | 5 |
